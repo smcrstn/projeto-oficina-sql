@@ -1,0 +1,49 @@
+-- SELECT SIMPLES
+SELECT * FROM cliente;
+
+-- WHERE
+SELECT descricao, valor
+FROM servico
+WHERE valor > 100;
+
+-- ATRIBUTO DERIVADO
+SELECT 
+    descricao,
+    valor,
+    valor * 1.1 AS valor_com_taxa
+FROM servico;
+
+-- ORDER BY
+SELECT descricao, valor
+FROM servico
+ORDER BY valor DESC;
+
+-- HAVING
+SELECT 
+    m.nome,
+    COUNT(o.id_ordem) AS total_ordens
+FROM mecanico m
+JOIN ordem_de_servico o ON m.id_mecanico = o.id_mecanico
+GROUP BY m.nome
+HAVING COUNT(o.id_ordem) > 1;
+
+-- JOIN COMPLETO
+SELECT
+    c.nome AS cliente,
+    v.modelo,
+    m.nome AS mecanico,
+    o.status,
+    o.data_abertura
+FROM ordem_de_servico o
+JOIN veiculo v ON o.id_veiculo = v.id_veiculo
+JOIN cliente c ON v.id_cliente = c.id_cliente
+JOIN mecanico m ON o.id_mecanico = m.id_mecanico;
+
+-- VALOR TOTAL POR ORDEM
+SELECT 
+    o.id_ordem,
+    SUM(s.valor * oss.quantidade) AS total
+FROM ordem_de_servico o
+JOIN ordem_servico_servico oss ON o.id_ordem = oss.id_ordem
+JOIN servico s ON oss.id_servico = s.id_servico
+GROUP BY o.id_ordem;

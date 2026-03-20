@@ -1,0 +1,59 @@
+-- TABELA CLIENTE
+CREATE TABLE cliente (
+  id_cliente INT PRIMARY KEY,
+  nome VARCHAR(50) NOT NULL,
+  telefone VARCHAR(11)
+);
+
+-- TABELA VEICULO
+CREATE TABLE veiculo (
+  id_veiculo INT PRIMARY KEY,
+  placa VARCHAR(7) NOT NULL,
+  modelo VARCHAR(45),
+  id_cliente INT,
+  FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente)
+);
+
+-- TABELA MECANICO
+CREATE TABLE mecanico (
+  id_mecanico INT PRIMARY KEY,
+  nome VARCHAR(50),
+  especialidade VARCHAR(45)
+);
+
+-- TABELA SERVICO
+CREATE TABLE servico (
+  id_servico INT PRIMARY KEY,
+  descricao VARCHAR(100),
+  valor DECIMAL(10,2)
+);
+
+-- TABELA ORDEM DE SERVICO
+CREATE TABLE ordem_de_servico (
+  id_ordem INT PRIMARY KEY,
+  data_abertura DATE,
+  data_fechamento DATE,
+  status ENUM('Aberta','Em andamento','Finalizada'),
+  id_veiculo INT,
+  id_mecanico INT,
+  FOREIGN KEY (id_veiculo) REFERENCES veiculo(id_veiculo),
+  FOREIGN KEY (id_mecanico) REFERENCES mecanico(id_mecanico)
+);
+
+-- TABELA RELACIONAMENTO ORDEM X SERVICO
+CREATE TABLE ordem_servico_servico (
+  id_ordem INT,
+  id_servico INT,
+  quantidade INT,
+  FOREIGN KEY (id_ordem) REFERENCES ordem_de_servico(id_ordem),
+  FOREIGN KEY (id_servico) REFERENCES servico(id_servico)
+);
+
+-- TABELA PAGAMENTO
+CREATE TABLE pagamento (
+  id_pagamento INT PRIMARY KEY,
+  id_ordem INT,
+  valor_total DECIMAL(10,2),
+  forma_pagamento VARCHAR(45),
+  FOREIGN KEY (id_ordem) REFERENCES ordem_de_servico(id_ordem)
+);
